@@ -3,17 +3,20 @@ import requests
 import time
 import random
 import asyncio
+import os
+
+
 
 flips = ["head", "tail"]
 bets = [200, 600, 1800, 5400, 16200, 48600]
 t = [15,16,17,18,19,20]
 black = ["captcha", "human", "real", "verify", "please", "complete", "ban"]
 
-token = "MTUxNDU5MTI0NjQwNzE3MjExNw.Gslfsh.N1_K07Sff623g7vHjWhdEz0_Fl-wEkKTrGdEOs"
+token = os.environ.get('token')
 
 requrl = ["https://discord.com/api/v9/channels/1514590154839556267/messages", "https://discord.com/api/v9/channels/1514655406151176322/messages", "https://discord.com/api/v9/channels/1514655429811240990/messages", "https://discord.com/api/v9/channels/1514655455488507924/messages"]
 
-authforpersonal = "MTUxNDU4OTMwNTA1NjUyNjUyOA.GViqPk.o60-ptOvvTi4imB5Z2IKJ9NDH0WcPiamchxrps"
+authforpersonal = os.environ.get('authforpersonal')
 
 win_event = asyncio.Event()
 stop_event = asyncio.Event()
